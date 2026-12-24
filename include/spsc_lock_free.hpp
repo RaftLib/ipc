@@ -77,7 +77,7 @@ TOP:
             const auto   wrap_read  = 
                 channel->ctrl_spsc.wrap_head.load( std::memory_order_relaxed );
             const auto   wpt = 
-                channel->ctrl_all.data_tail.load( std::memory_order_relaxed );
+                channel->ctrl_all.data_tail.load( std::memory_order_acquire );
             const auto   rpt = 
                 channel->ctrl_all.data_head.load( std::memory_order_relaxed );
 
